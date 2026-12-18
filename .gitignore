@@ -1,0 +1,8 @@
+# Raw TLC data is large and re-downloadable -- never commit it.
+data/raw/
+data/taxi_zones/
+data/taxi_zones.zip
+data/taxi_zone_lookup.csv
+*.parquet
+__pycache__/
+.ipynb_checkpoints/

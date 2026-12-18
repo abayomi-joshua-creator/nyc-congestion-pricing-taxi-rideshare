@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC Congestion Pricing: Taxi &amp; Rideshare Impact</title>
+<style>
+ body { font-family: -apple-system, Segoe UI, Roboto, sans-serif;
+        margin: 0; color: #1a1a2e; background: #f7f7fa; }
+ header { background: #14213d; color: white; padding: 2rem; }
+ header h1 { margin: 0 0 .5rem; font-size: 1.8rem; }
+ main { max-width: 1000px; margin: auto; padding: 1.5rem; }
+ .kpis { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+          gap: 1rem; margin: 1rem 0; }
+ .kpi { background: white; border-radius: 10px; padding: 1rem;
+         box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+ .kpi .big { font-size: 1.7rem; font-weight: 700; }
+ .kpi .label { color: #555; font-size: .9rem; }
+ section { background: white; border-radius: 10px; padding: 1.2rem 1.5rem;
+            margin: 1rem 0; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+ table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+ th, td { padding: .45rem .6rem; border-bottom: 1px solid #e5e5ef;
+           text-align: right; }
+ th:first-child, td:first-child, th:nth-child(2), td:nth-child(2)
+   { text-align: left; }
+ img { max-width: 100%; }
+ .note { color: #555; font-size: .9rem; }
+</style></head><body>
+<header>
+ <h1>NYC Congestion Pricing: Taxi &amp; Rideshare Impact</h1>
+ <p>How trips, fares and speeds changed after the Congestion Relief
+ Zone toll began on 5 January 2025 &mdash; same-month comparison
+ (5 Jan&ndash;30 Apr 2024 vs 2025) and difference-in-differences,
+ from 375,844,736 NYC TLC trip records processed with DuckDB.</p>
+</header>
+<main>
+ <div class="kpis">
+  <div class="kpi"><div class="big">+15.7%</div>
+   <div class="label">Yellow taxi trips/day touching the CBD</div></div>
+  <div class="kpi"><div class="big">-8.8%</div>
+   <div class="label">Uber trips/day touching the CBD</div></div>
+  <div class="kpi"><div class="big">+7.0%</div>
+   <div class="label">Lyft trips/day touching the CBD</div></div>
+  <div class="kpi"><div class="big">376M</div>
+   <div class="label">TLC trip records processed (Jan 2024&ndash;Apr 2025)</div></div>
+ </div>
+
+ <section><h2>Same-month comparison</h2>
+ <table><tr><th>Service</th><th>Group</th><th>Trips/day 2024</th>
+ <th>Trips/day 2025</th><th>Change</th><th>Avg total 2024</th>
+ <th>Avg total 2025</th><th>Speed 2024</th><th>Speed 2025</th></tr>
+ <tr><td>Yellow taxi</td><td>CBD (either end)</td><td>78,992</td><td>91,377</td><td>+15.7%</td><td>$27.15</td><td>$27.12</td><td>10.48</td><td>10.55</td></tr>
+<tr><td>Yellow taxi</td><td>Outside CBD</td><td>28,698</td><td>35,323</td><td>+23.1%</td><td>$27.87</td><td>$27.24</td><td>12.97</td><td>12.82</td></tr>
+<tr><td>Uber</td><td>CBD (either end)</td><td>167,451</td><td>152,664</td><td>-8.8%</td><td>$38.35</td><td>$43.76</td><td>12.34</td><td>12.88</td></tr>
+<tr><td>Uber</td><td>Outside CBD</td><td>306,148</td><td>315,145</td><td>+2.9%</td><td>$24.04</td><td>$24.57</td><td>13.63</td><td>13.54</td></tr>
+<tr><td>Lyft</td><td>CBD (either end)</td><td>56,920</td><td>60,878</td><td>+7.0%</td><td>$36.15</td><td>$36.66</td><td>12.60</td><td>12.70</td></tr>
+<tr><td>Lyft</td><td>Outside CBD</td><td>108,841</td><td>111,423</td><td>+2.4%</td><td>$24.66</td><td>$24.57</td><td>13.18</td><td>12.97</td></tr>
+</table>
+ <p class="note">Avg total = what the passenger paid per trip as
+ reported (fare + taxes/fees/tolls/tip; FHVHV total is summed from
+ its components). Speed = mean trip-level mph after cleaning
+ (0.1&ndash;100 miles, 1 min&ndash;4 h, 1&ndash;70 mph).</p></section>
+
+ <section><h2>Difference-in-differences</h2>
+ <p>Treated = pickup or dropoff in a CBD zone; control = neither
+ end in the CBD. Daily OLS with day-of-week and month fixed
+ effects; 95% CIs are heteroskedasticity-robust (approximate).</p>
+ <table><tr><th>Service</th><th>Trips/day DiD</th>
+ <th>Avg total DiD</th><th>Speed DiD</th></tr>
+ <tr><td>Yellow taxi</td><td>-6.3% (-9.7 to -3.0)</td><td>$+0.68 (+0.32 to +1.04)</td><td>+0.28 mph (+0.05 to +0.51)</td></tr>
+<tr><td>Uber</td><td>-12.1% (-14.6 to -9.5)</td><td>$+4.90 (+4.24 to +5.55)</td><td>+0.64 mph (+0.46 to +0.81)</td></tr>
+<tr><td>Lyft</td><td>+4.8% (+1.8 to +7.9)</td><td>$+0.61 (+0.09 to +1.13)</td><td>+0.30 mph (+0.12 to +0.48)</td></tr>
+</table>
+ <img src="../charts/did_trips.png" alt="DiD chart"></section>
+
+ <section><h2>Monthly series</h2>
+ <img src="../charts/monthly_trips_inside_outside.png"
+      alt="Monthly trips inside vs outside CBD">
+ <p class="note">Use this to judge the parallel-trends assumption:
+ DiD is only credible if treated and control moved together
+ before January 2025.</p></section>
+
+ <section><h2>Fares and speeds</h2>
+ <img src="../charts/fare_speed_change.png" alt="Fare and speed change">
+ </section>
+
+ <section><h2>Where pickups changed</h2>
+ <img src="../charts/zone_pickup_change_map.png" alt="Zone map">
+ <p class="note">Pickup-zone change, all services combined.
+ Black outline = the 38 CBD taxi zones used in this analysis.</p>
+ </section>
+
+ <section><h2>Limitations</h2>
+ <ul>
+  <li>The control group is not untreated: spillovers (driver
+  repositioning, rider substitution, diverted traffic) affect
+  trips outside the CBD too, and through-trips with both ends
+  outside pay the fee but sit in the control group.</li>
+  <li>Zone classification is an approximation: taxi zones straddle
+  60th Street, and records have zones, not GPS traces.</li>
+  <li>Weather, tourism, transit service and fare policy differ
+  between 2024 and 2025; same-month + DiD removes shared shocks
+  only under parallel trends.</li>
+  <li>Speeds come from meter/app timestamps and reported miles,
+  not GPS; cleaning rules are documented in the SQL.</li>
+ </ul></section>
+</main></body></html>
